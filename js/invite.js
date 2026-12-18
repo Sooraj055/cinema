@@ -67,8 +67,79 @@
     openingTimers.forEach(clearTimeout);
     openingTimers = [];
   };
+  const confetti = opening?.querySelector('.paper-confetti');
+  let confettiFrame = 0;
+  const stopConfetti = () => {
+    cancelAnimationFrame(confettiFrame);
+    confettiFrame = 0;
+    const context = confetti?.getContext('2d');
+    if (context) context.clearRect(0, 0, confetti.width, confetti.height);
+  };
+  const throwPaper = () => {
+    if (!confetti || reducedMotion.matches) return;
+    stopConfetti();
+    const context = confetti.getContext('2d');
+    if (!context) return;
+    const width = opening.clientWidth;
+    const height = opening.clientHeight;
+    const density = Math.min(devicePixelRatio || 1, 2);
+    confetti.width = width * density;
+    confetti.height = height * density;
+    context.scale(density, density);
+    const colors = ['#efb934', '#f0dfb9', '#b73526', '#e76a40', '#90b89a'];
+    const particles = Array.from({ length: 110 }, (_, index) => {
+      const left = index % 2 === 0;
+      const scale = Math.min(height / 800, 1.35);
+      return {
+        x: width * (left ? .08 : .92) + (Math.random() - .5) * 30,
+        y: height * (.88 + Math.random() * .08),
+        vx: (left ? 1 : -1) * (70 + Math.random() * 270) * scale,
+        vy: -(490 + Math.random() * 560) * scale,
+        gravity: (680 + Math.random() * 250) * scale,
+        delay: Math.random() * .5,
+        angle: Math.random() * Math.PI,
+        spin: (Math.random() - .5) * 16,
+        size: 5 + Math.random() * 7,
+        color: colors[index % colors.length]
+      };
+    });
+    let start;
+    const draw = now => {
+      if (start == null) start = now;
+      const elapsed = (now - start) / 1000;
+      context.clearRect(0, 0, width, height);
+      let active = false;
+      particles.forEach(particle => {
+        const t = elapsed - particle.delay;
+        if (t < 0) { active = true; return; }
+        const x = particle.x + particle.vx * t + Math.sin(t * 5 + particle.angle) * 12;
+        const y = particle.y + particle.vy * t + .5 * particle.gravity * t * t;
+        if (y > height + 20 && t > .8) return;
+        active = true;
+        context.save();
+        context.translate(x, y);
+        context.rotate(particle.angle + particle.spin * t);
+        context.scale(1, .25 + .75 * Math.abs(Math.cos(t * 8 + particle.angle)));
+        context.globalAlpha = Math.min(1, Math.max(0, (2.3 - elapsed) * 2));
+        context.fillStyle = particle.color;
+        const size = particle.size;
+        context.beginPath();
+        context.moveTo(-size / 2, -size / 3);
+        context.quadraticCurveTo(0, -size / 2, size / 2, -size / 3);
+        context.lineTo(size / 2, size / 3);
+        context.quadraticCurveTo(0, size / 2, -size / 2, size / 3);
+        context.closePath();
+        context.fill();
+        context.restore();
+      });
+      if (active && elapsed < 2.4) confettiFrame = requestAnimationFrame(draw);
+      else stopConfetti();
+    };
+    confettiFrame = requestAnimationFrame(draw);
+  };
   const finishOpening = () => {
     clearOpeningTimers();
+    stopConfetti();
     opening.classList.remove('is-tearing');
     document.documentElement.classList.remove('intro-open');
     if (opening.open) opening.close();
@@ -95,6 +166,7 @@
       return;
     }
     opening.classList.add('is-tearing');
+    openingTimers.push(setTimeout(throwPaper, 250));
     openingTimers.push(setTimeout(() => frame.classList.add('is-revealing'), 950));
     openingTimers.push(setTimeout(finishOpening, 1950));
     setTimeout(() => frame.classList.remove('is-revealing'), 2200);

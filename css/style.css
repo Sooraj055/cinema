@@ -272,35 +272,48 @@ html.intro-open{overflow:hidden}
  .ticket-trim i{width:23px;height:23px}
 }
 
-/* Screen-printed lobby illustrations flank the ticket on wide screens. */
-.lobby-art{position:absolute;inset:0;pointer-events:none;z-index:0}
-.lobby-art figure{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--yellow)}
+
+/* Illustrated cinema props sit in the corners of the opening screen. */
+.lobby-art{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.lobby-art figure{position:absolute;margin:0;width:clamp(125px,15vw,275px);bottom:clamp(24px,5vh,58px)}
 .lobby-art img{display:block;width:100%;height:auto}
-.lobby-art figcaption{font:400 14px/1 var(--label);letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;opacity:.8}
-.lobby-popcorn{left:clamp(36px,8vw,155px);top:49%;width:clamp(135px,13vw,235px);transform:translateY(-50%) rotate(-9deg)}
-.lobby-reel{right:clamp(36px,8vw,155px);top:52%;width:clamp(135px,13vw,235px);transform:translateY(-50%) rotate(8deg)}
-.opening.is-tearing .lobby-art{animation:opening-label-out .45s both}
-@media(max-width:1450px){
- .lobby-popcorn{left:5%;top:12%;width:clamp(55px,8vw,100px);transform:rotate(-9deg)}
- .lobby-reel{right:5%;top:13%;width:clamp(55px,8vw,100px);transform:rotate(8deg)}
- .lobby-art figcaption{font-size:10px}
-}
+.lobby-cinema{left:clamp(24px,5vw,95px);transform:rotate(-4deg)}
+.lobby-projector{right:clamp(24px,5vw,95px);transform:rotate(4deg)}
+.lobby-art>i{position:absolute;top:0;width:clamp(95px,15vw,275px);aspect-ratio:220/170;background:url(../assets/art/corner-curtain.svg) top left/contain no-repeat}
+.curtain-left{left:0}
+.curtain-right{right:0;transform:scaleX(-1)}
+.opening.is-tearing .lobby-art{animation:opening-label-out .65s both}
+.paper-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.opening.is-tearing{animation:none;background:transparent}
+.opening.is-tearing::before,.opening.is-tearing::after{animation:opening-label-out .95s .95s both}
+.opening.is-tearing::backdrop{background:transparent}
+.opening.is-tearing{background-color:transparent;animation:opening-bg-out .95s .95s both}
+@keyframes opening-bg-out{from{background-color:var(--green)}to{background-color:transparent}}
 @media(max-width:650px){
- .lobby-popcorn{left:9%;top:6%;width:58px}
- .lobby-reel{right:9%;top:7%;width:58px}
- .lobby-art figcaption{display:none}
+ .lobby-art figure{width:82px;bottom:20px}
+ .lobby-cinema{left:17px}
+ .lobby-projector{right:17px}
+ .lobby-art>i{width:76px}
+ .hero-copy,.hero-date,.section-heading,.venue-copy,.count-inner,.credits,.closing,.footer-line{text-align:center}
+ .hero-copy .eyebrow,.hero-date,.hero-actions,.venue-copy .eyebrow,.count .eyebrow,.credits .eyebrow,.venue-actions{justify-content:center}
+ .hero-copy .intro{margin-inline:auto}
+ .hero-actions{gap:14px}
+ .section-heading .section-note{margin-top:8px}
+ .count-inner,.closing{align-items:center}
+ .family-grid>div{text-align:center}
 }
-@media(max-height:600px){.lobby-art{display:none}}
-@media(prefers-reduced-motion:reduce){.opening.is-tearing .lobby-art{animation:none}}
-
-
-/* Keep the lobby props at the lower corners of the opening screen. */
-.lobby-popcorn{left:clamp(22px,5vw,95px);top:auto;bottom:clamp(22px,5vh,55px);width:clamp(120px,12vw,220px);transform:rotate(-9deg)}
-.lobby-reel{right:clamp(22px,5vw,95px);top:auto;bottom:clamp(22px,5vh,55px);width:clamp(120px,12vw,220px);transform:rotate(8deg)}
-@media(max-width:650px){
- .lobby-popcorn{left:20px;bottom:22px;width:72px}
- .lobby-reel{right:20px;bottom:22px;width:72px}
-}
-@media(max-height:500px){
+@media(max-height:550px){
  .lobby-art{display:none}
 }
+@media(prefers-reduced-motion:reduce){
+ .opening.is-tearing .lobby-art,.opening.is-tearing::before,.opening.is-tearing::after,.opening.is-tearing{animation:none!important}
+}
+@media(max-width:650px){.footer-line{justify-content:center}}
+/* Velvet swags retain a clear view of the ticket on small screens. */
+.lobby-art>i{width:clamp(105px,17vw,320px);aspect-ratio:320/245}
+@media(max-width:650px){.lobby-art>i{width:100px}}
+/* Stitch-painted velvet drapes, mirrored at the theatre corners. */
+.lobby-art>i{background-image:url(../assets/art/theatre-velvet.webp);width:clamp(130px,22vw,400px);aspect-ratio:1264/848}
+@media(max-width:650px){.lobby-art>i{width:125px}}
+
+
