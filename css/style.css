@@ -328,3 +328,7 @@ html.intro-open{overflow:hidden}
  .lobby-art>i{background-image:url(../assets/art/theatre-velvet-portrait.webp);width:min(32vw,190px);height:24dvh;aspect-ratio:auto;background-size:100% 100%}
  .section-heading .eyebrow,.venue-copy .eyebrow,.count .eyebrow,.credits .eyebrow{justify-content:center}
 }
+.lobby-art>i{background-image:url(../assets/art/stage-velvet.webp);aspect-ratio:1.18}
+@media(max-width:650px){
+ .lobby-art>i{background-image:url(../assets/art/stage-velvet-portrait.webp);height:24dvh;width:min(32vw,190px);aspect-ratio:auto;background-size:100% 100%}
+}
