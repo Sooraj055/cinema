@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 270" fill="none">
+<defs>
+ <g id="kernel" stroke="#273126" stroke-width="2.2" stroke-linejoin="round">
+  <path d="M-12 3c-7-4-5-12 1-14 0-8 11-10 15-3 8-4 15 2 13 9 8 5 4 13-3 15-5 7-13 7-18 2-8 4-15-1-14-7Z" fill="#f0dfb9"/>
+  <path d="M-6-5c5-3 9-2 11 3m-10 8c3-4 7-5 12-4" stroke="#b78534" stroke-width="1.8"/>
+ </g>
+ <clipPath id="carton"><path d="M34 108Q102 123 174 108l-19 125q-51 18-101 0Z"/></clipPath>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="m0 5 5-5" stroke="#273126" stroke-width=".7" opacity=".5"/></pattern>
+</defs>
+<g stroke="#efb934" stroke-width="1.7" opacity=".85">
+ <path d="m20 55 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm158-7 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+ <path d="m9 89 5 1m171-3 8-3M30 39l4 7m122-15-3 9"/>
+</g>
+<path d="M34 108Q102 123 174 108l-19 125q-51 18-101 0Z" fill="#f0dfb9" stroke="#273126" stroke-width="4"/>
+<g clip-path="url(#carton)" fill="#b73526">
+ <path d="m39 103 15 4 19 137-17-5Zm34 6 17 3 11 137-17-2Zm38 3 18-2-4 136-18 3Zm37-4 18-4-16 137-17 6Z"/>
+ <path d="M33 215q69 19 132-1l-4 24q-65 22-113-2Z" fill="url(#hatch)"/>
+</g>
+<use href="#kernel" transform="translate(50 89) rotate(31)"/><use href="#kernel" transform="translate(65 75) rotate(18)"/><use href="#kernel" transform="translate(82 70) rotate(3)"/><use href="#kernel" transform="translate(100 68) rotate(11)"/><use href="#kernel" transform="translate(119 73) rotate(2)"/><use href="#kernel" transform="translate(138 80) rotate(-13)"/><use href="#kernel" transform="translate(152 91) rotate(34)"/><use href="#kernel" transform="translate(39 99) rotate(0)"/><use href="#kernel" transform="translate(59 96) rotate(-21)"/><use href="#kernel" transform="translate(79 91) rotate(-32)"/><use href="#kernel" transform="translate(99 87) rotate(-4)"/><use href="#kernel" transform="translate(120 91) rotate(14)"/><use href="#kernel" transform="translate(140 99) rotate(18)"/><use href="#kernel" transform="translate(161 105) rotate(-3)"/><use href="#kernel" transform="translate(47 113) rotate(29)"/><use href="#kernel" transform="translate(69 109) rotate(5)"/><use href="#kernel" transform="translate(91 106) rotate(16)"/><use href="#kernel" transform="translate(112 108) rotate(-18)"/><use href="#kernel" transform="translate(133 110) rotate(35)"/><use href="#kernel" transform="translate(151 116) rotate(-28)"/>
+<path d="M32 108q70 16 144 0l-3 13q-72 17-138-1Z" fill="#efb934" stroke="#273126" stroke-width="3"/>
+<ellipse cx="105" cy="176" rx="36" ry="30" fill="#efb934" stroke="#273126" stroke-width="3"/>
+<ellipse cx="105" cy="176" rx="30" ry="24" stroke="#273126" stroke-width="1.3"/>
+<g fill="#273126" text-anchor="middle" font-family="Georgia,serif" font-weight="bold">
+ <text x="105" y="174" font-size="13" letter-spacing="1">POP</text>
+ <text x="105" y="187" font-size="10" letter-spacing="1.5">CORN</text>
+</g>
+<path d="M54 233q51 16 101 0" stroke="#273126" stroke-width="3"/>
+</svg>
