@@ -317,3 +317,14 @@ html.intro-open{overflow:hidden}
 @media(max-width:650px){.lobby-art>i{width:125px}}
 
 
+/* Center the cinema captions and remove the rules beside them. */
+.eyebrow .rule{display:none}
+.eyebrow{justify-content:center;text-align:center}
+.hero-actions{justify-content:center}
+.hero-actions .cinema-stamp{display:none}
+.section-heading>div,.venue-copy,.count-inner>div,.credits>.section-inner>h2{text-align:center}
+.count-inner>div{flex:1}
+@media(max-width:650px){
+ .lobby-art>i{background-image:url(../assets/art/theatre-velvet-portrait.webp);width:min(32vw,190px);height:24dvh;aspect-ratio:auto;background-size:100% 100%}
+ .section-heading .eyebrow,.venue-copy .eyebrow,.count .eyebrow,.credits .eyebrow{justify-content:center}
+}
