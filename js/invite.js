@@ -50,11 +50,11 @@
 
   const opening = document.querySelector('[data-opening]');
   const replay = document.querySelector('[data-replay]');
-  const frame = document.querySelector('.poster-frame');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let openingTimers = [];
   let fromReplay = false;
   let tearing = false;
+  let tornAt = 0;
   const hasOpened = () => {
     try { return sessionStorage.getItem('talkies-opening-seen') === '1'; }
     catch { return false; }
@@ -137,11 +137,16 @@
     };
     confettiFrame = requestAnimationFrame(draw);
   };
+  const stage = window.TalkiesLanding?.(opening);
+  const root = document.documentElement;
   const finishOpening = () => {
     clearOpeningTimers();
     stopConfetti();
-    opening.classList.remove('is-tearing');
-    document.documentElement.classList.remove('intro-open');
+    root.classList.remove('film-rolling');
+    root.classList.add('hero-enter');
+    opening.classList.remove('is-tearing', 'is-lit');
+    stage?.stop();
+    root.classList.remove('intro-open');
     if (opening.open) opening.close();
     tearing = false;
     rememberOpening();
@@ -154,26 +159,34 @@
     fromReplay = isReplay;
     tearing = false;
     opening.classList.remove('is-tearing');
-    frame.classList.remove('is-revealing');
-    document.documentElement.classList.add('intro-open');
+    root.classList.remove('hero-enter', 'film-rolling');
+    scrollTo({ top: 0, behavior: 'instant' });
+    root.classList.add('intro-open');
     opening.showModal();
+    stage?.start();
   };
   const tearTicket = () => {
     if (tearing) return;
     tearing = true;
+    tornAt = performance.now();
     if (reducedMotion.matches) {
       finishOpening();
       return;
     }
     opening.classList.add('is-tearing');
+    stage?.tear();
+    root.classList.add('film-rolling');
     openingTimers.push(setTimeout(throwPaper, 250));
-    openingTimers.push(setTimeout(() => frame.classList.add('is-revealing'), 950));
-    openingTimers.push(setTimeout(finishOpening, 1950));
-    setTimeout(() => frame.classList.remove('is-revealing'), 2200);
+    openingTimers.push(setTimeout(() => root.classList.add('hero-enter'), 2450));
+    openingTimers.push(setTimeout(finishOpening, 3420));
   };
   if (opening && typeof opening.showModal === 'function') {
     $$('[data-tear]', opening).forEach(button => button.addEventListener('click', tearTicket));
     opening.querySelector('[data-skip]').addEventListener('click', finishOpening);
+    // A second tap during the show goes straight to the invitation.
+    opening.addEventListener('click', () => {
+      if (tearing && performance.now() - tornAt > 700) finishOpening();
+    });
     opening.addEventListener('cancel', event => {
       event.preventDefault();
       finishOpening();

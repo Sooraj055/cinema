@@ -8,29 +8,49 @@
 <meta property="og:title" content="Riya &amp; Kabir · Talkies">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="theme-color" content="#124b39">
-<link rel="preload" as="image" href="assets/art/hero-poster.webp">
+<link rel="preload" as="image" href="assets/art/landing-arch-tall.webp" media="(max-aspect-ratio:7/10)">
+<link rel="preload" as="image" href="assets/art/landing-arch-wide.webp" media="(min-aspect-ratio:7/10)">
+<link rel="preload" as="image" href="assets/art/landing-curtain.webp">
+<link rel="preload" as="image" href="assets/art/hero-scene-tall.webp" media="(max-aspect-ratio:7/10)">
+<link rel="preload" as="image" href="assets/art/hero-scene-wide.webp" media="(min-aspect-ratio:7/10)">
 <link rel="preload" as="image" href="assets/art/opening-ticket.webp">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/landing.css?v=2">
+<link rel="stylesheet" href="css/hero.css?v=1">
 </head>
 <body>
 <dialog class="opening" data-opening aria-labelledby="opening-title">
-  <div class="lobby-art" aria-hidden="true">
-    <figure class="lobby-cinema"><img src="assets/art/corner-cinema.svg" alt="" width="280" height="240"></figure>
-    <figure class="lobby-projector"><img src="assets/art/corner-projector.svg" alt="" width="260" height="240"></figure>
-    <i class="curtain-left"></i><i class="curtain-right"></i>
+  <div class="theatre" data-theatre aria-hidden="true">
+    <div class="screen-box">
+      <i class="film-dark"></i>
+      <canvas class="drape" data-drape></canvas>
+      <i class="spot"></i>
+    </div>
+    <picture class="arch-night">
+      <source media="(max-aspect-ratio:7/10)" srcset="assets/art/landing-arch-tall.webp">
+      <img src="assets/art/landing-arch-wide.webp" alt="">
+    </picture>
+    <picture>
+      <source media="(max-aspect-ratio:7/10)" srcset="assets/art/landing-arch-tall.webp">
+      <img class="arch" src="assets/art/landing-arch-wide.webp" alt="">
+    </picture>
+    <i class="beam"></i>
+    <canvas class="lights" data-lights></canvas>
   </div>
+  <div class="audience" aria-hidden="true"><img src="assets/art/landing-audience.webp" alt="" width="1376" height="412"></div>
+  <i class="house-dark" aria-hidden="true"></i>
   <canvas class="paper-confetti" aria-hidden="true"></canvas>
   <div class="opening-content">
-    <div class="opening-imprint"><span>Talkies pictures</span><i aria-hidden="true">✦</i><span>Wedding special</span></div>
-    <p class="opening-kicker">The invitation</p>
-    <h2 id="opening-title" tabindex="-1" autofocus>Your ticket to the show</h2>
+    <h2 id="opening-title" tabindex="-1" autofocus><span>Your ticket</span> <span>to the show</span></h2>
     <button class="opening-ticket" type="button" data-tear aria-label="Tear the cinema ticket to open the invitation">
-      <span class="ticket-trim" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="ticket-piece ticket-left" aria-hidden="true"><img src="assets/art/opening-ticket.webp" alt="" width="1068" height="417"></span>
-      <span class="ticket-piece ticket-right" aria-hidden="true"><img src="assets/art/opening-ticket.webp" alt="" width="1068" height="417"></span>
+      <span class="ticket-tilt" aria-hidden="true">
+        <span class="ticket-piece ticket-left"><img src="assets/art/opening-ticket.webp" alt="" width="1068" height="417"></span>
+        <span class="ticket-piece ticket-right"><img src="assets/art/opening-ticket.webp" alt="" width="1068" height="417"></span>
+        <i class="ticket-sheen"></i>
+      </span>
     </button>
     <div class="opening-controls">
-      <button class="tear-action" type="button" data-tear>Tap to tear ticket <span aria-hidden="true">↗</span></button>
+      <button class="tear-action" type="button" data-tear>Tap to tear ticket</button>
       <button class="skip-intro" type="button" data-skip>Skip intro</button>
     </div>
   </div>
@@ -54,36 +74,38 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero" aria-labelledby="couple">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="mini-star" aria-hidden="true">✦</span> Talkies presents</p>
-        <h1 id="couple" tabindex="-1"><span data-w="bride"></span><span class="second-name"><i>&amp;</i> <span data-w="groom"></span></span></h1>
-        <p class="film-tag">A wedding picture</p>
-        <p class="intro">Join us for a special screening of our wedding story, together with our families.</p>
-        <div class="hero-date">
-          <span class="date-icon" aria-hidden="true">✳</span>
-          <div><strong data-w="date"></strong><span data-w="town"></span></div>
-        </div>
-        <div class="hero-actions">
-          <a class="action" href="#programme">View showtimes <span aria-hidden="true">↓</span></a>
+  <section class="hero" data-hero aria-labelledby="couple">
+    <div class="scene" role="img" aria-label="A painted Kerala sunset, with the couple riding a teal scooter down a village road">
+      <div class="scene-art">
+        <picture>
+          <source media="(max-aspect-ratio:7/10)" srcset="assets/art/hero-scene-tall.webp">
+          <img src="assets/art/hero-scene-wide.webp" alt="" fetchpriority="high">
+        </picture>
+        <i class="sun"></i>
+        <div class="ride">
+          <i class="ride-shadow"></i>
+          <div class="ride-body">
+            <img src="assets/art/hero-couple.webp" alt="" width="662" height="750">
+            <img class="saree" src="assets/art/hero-saree.webp" alt="" width="662" height="750">
+          </div>
         </div>
       </div>
-      <figure class="poster-figure">
-        <div class="poster-frame">
-          <div class="poster-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="ticket-head" aria-hidden="true"><span>Talkies pictures</span><span>Feature 01</span></div>
-          <div class="poster-window">
-            <img src="assets/art/hero-poster.webp" alt="A painted Kerala sunset, with a couple on a vintage scooter beneath coconut palms" width="896" height="1200" fetchpriority="high">
-            <div class="old-poster" aria-hidden="true"><div><small>Talkies presents</small><b>Coming<br>soon</b><span>A love story</span></div></div>
-            <div class="paste-strips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="ticket-foot" aria-hidden="true"><span>Wedding special</span><i class="ticket-code"></i><span>Admit all family</span></div>
-        </div>
-        <figcaption><span>Fig. 01 <b>·</b> The opening scene</span><button type="button" data-replay>Replay opening <span aria-hidden="true">↻</span></button></figcaption>
-      </figure>
+      <div class="palm palm-left"><img src="assets/art/hero-palm-left.webp" alt="" loading="lazy" width="421" height="721"></div>
+      <div class="palm palm-right"><img src="assets/art/hero-palm-right.webp" alt="" loading="lazy" width="421" height="722"></div>
+      <canvas class="dusk" data-dusk></canvas>
+      <i class="scene-shade"></i>
     </div>
-    <div class="hero-foot"><span data-w="town"></span><span>Scroll to discover <b aria-hidden="true">↓</b></span></div>
+    <div class="titles">
+      <p class="presents">Talkies presents</p>
+      <h1 id="couple" tabindex="-1" data-fit><span class="name" data-w="bride"></span> <span class="name"><i>&amp;</i> <span data-w="groom"></span></span></h1>
+      <p class="film-tag">A wedding picture</p>
+      <p class="hero-date"><strong data-w="date"></strong> <span data-w="town"></span></p>
+    </div>
+    <div class="hero-base">
+      <p class="intro">Join us for a special screening of our wedding story, together with our families.</p>
+      <a class="action" href="#programme">View showtimes <span aria-hidden="true">↓</span></a>
+      <button class="replay" type="button" data-replay>Replay opening</button>
+    </div>
   </section>
 
   <div class="film-divider" aria-hidden="true">
@@ -159,7 +181,10 @@
 </main>
 <button type="button" class="music" data-music hidden aria-label="Toggle music">♪</button>
 <script src="js/config.js?v=2"></script>
-<script src="js/invite.js?v=6"></script>
+<script src="js/bulbs.js?v=1"></script>
+<script src="js/landing.js?v=2"></script>
+<script src="js/invite.js?v=8"></script>
+<script src="js/hero.js?v=1"></script>
 </body>
 </html>
 
